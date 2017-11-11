@@ -4,4 +4,4 @@ Reason(JS): Allowing to include JavaScript in modules defeats a framework based 
 Reason(CSS): I believe this is just redundant. Add custom css for modules into a scss file. In your modules/assets/scss folder create an entry.scss and @import custom.scss or add to the entry.scss
 
 ### Everflow will not allow `<img>` tags with internal image assets
-Reason: I believe that a developer/design should use CSS to include images. As such, using the default webpack config will not allow this; vue components with img tags containing src will not display correctly. 
+Reason: I believe that a developer/design should use CSS to include images. As such, using the default webpack config will not allow this; vue components with img tags containing src will not display correctly when compiled with internal image assets. However, external images such as static URLS are fine. 
