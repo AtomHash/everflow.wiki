@@ -1,4 +1,5 @@
 ### Run as Admin(Windows)
+Error:
 ```
 Binary found at ...\node_modules\node-sass\vendor\win32-x64-57\binding.node
 Testing binary
@@ -24,4 +25,5 @@ npm ERR! Please try running this command again as root/Administrator.
 npm ERR! A complete log of this run can be found in:
 npm ERR!     ...\AppData\Roaming\npm-cache\_logs\timestamp-debug.log
 ```
-**Simply remove node_modules and reinstall as admin.**
+
+Simply remove node_modules and reinstall as admin.
