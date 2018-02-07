@@ -1,80 +1,22 @@
-Open up a typescript file and call it boot.ts (or javascript) and import everflow App
+1. Create a file named boot.ts
 
-`import { App } from 'everflow';`
-
-Next import an everflow user model object
+2. Copy and paste this base config to get started.
 ```
-import { models } from 'everflow';
-UserModel = models.UserModel;
-```
+import { App } from 'everflow'
+import routes from './modules/routes';  // Your application routes
+import UserModel from './modules/somename/models/user-model';  // a custom user-model designed for your application
+var config = require('./config.js');  // module.exports object config file
 
-Next import your routes (example below)
-
-`import routes from './view/pages/routes';`
-
-Next initialize the application with a config
-```
-const app = new App(UserModel, {
-        'debug': true,
-        'routerMode': 'history',
-        'language': 'fr',
-        'mountId': 'app',
-        'apiEntry': 'http://api.dev.localhost/v1/',
-        'storage': {
-            'name': 'default',
-            'driver': 'asyncStorage',
-            'size': 4980736,
-            'storeName': 'app'
-        }
-    });
-```
-
-Next use the imported **routes** to bind to the app
-
-`app.run(routes);`
-
-Finished boot.ts file
-
-```
-import { App } from 'everflow';
-import { models } from 'everflow';
-import routes from './view/pages/routes';
-UserModel = models.UserModel;
-
-export module MyApp
+export module App
 {
-    //Create everflow app
-    const app = new App(UserModel, {
-        'debug': true,
-        'routerMode': 'history',
-        'language': 'en',
-        'mountId': 'app',
-        'apiEntry': 'http://api.localhost/v1/',
-        'storage': {
-            'name': 'default',
-            'driver': 'asyncStorage',
-            'size': 4980736,
-            'storeName': 'app'
-        }
-    });
+    /*
+        *** INIT ***
+        Create an everflow application with config and usermodel, then load routes.
+    */
+    const app = new App(UserModel, config);
     app.run(routes);
-
 }
 ```
 
-#### Side Note:
-A **routes.ts** file example:
-```
-export default [
-    {
-        path: '/',
-        redirect: '/login'
-    },
-    {
-        path: '/login',
-        name: 'login',
-        component: require("./login/login.vue").default
-    }
-]
-```
+
 
