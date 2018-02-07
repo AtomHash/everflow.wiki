@@ -2,10 +2,10 @@
 
 2. Copy and paste this base config to get started.
 ```
-import { App } from 'everflow'
-import routes from './modules/routes';  // Your application routes
-import UserModel from './modules/somename/models/user-model';  // a custom user-model designed for your application
-var config = require('./config.js');  // module.exports object config file
+import { App } from 'everflow';
+import routes from './modules/routes';
+import UserModel from './modules/somename/models/user-model';
+var config = require('./config.js');
 
 export module App
 {
@@ -17,6 +17,10 @@ export module App
     app.run(routes);
 }
 ```
+* `App` is the everflow library.
+* `routes` are the application client-side application endpoints.
+* `UserModel` is a everflow user-model overridden with custom application specific user properties.
+* `config` is a module.exports object Everflow config file
 
 
 
