@@ -7,7 +7,8 @@
     "main": "./build/boot.js",
     "author": "AtomHash",
     "dependencies": {
-        "everflow": "^2.1.0"
+        "everflow": "^2.1.2",
+        "everflow-webpack-config": "^2.1.2"
     }
 }
 ```
@@ -64,5 +65,10 @@ export module App
 * `UserModel` is a everflow user-model overridden with custom application specific user properties.
 * `config` is a module.exports object Everflow config file
 
-7. Create a webpack config file. (link to one will be added soon)
+7. Create a webpack config file(webpack.config.js)
+8. 
+```
+var everflowWebpackConfig = require('everflow-webpack-config');
+module.exports = everflowWebpackConfig;
+```
 8. run `webpack`
